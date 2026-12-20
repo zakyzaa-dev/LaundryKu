@@ -20,6 +20,7 @@ class RegisterController extends Controller
             'full_name' => ['required', 'string', 'max:100', 'min:3'],
             'username' => ['required', 'unique:users,username', 'alpha_dash'],
             'phone' => ['required', 'numeric'],
+            'email' => ['email', 'required'],
             'address' => ['required'],
             'password' => ['required', 'min:8', 'confirmed'],
             'role_id' => ['required', 'numeric']
@@ -30,6 +31,7 @@ class RegisterController extends Controller
             'role_id' => $validated['role_id'],
             'username' => $validated['username'],
             'phone' => $validated['phone'],
+            'email' => $validated['email'],
             'address' => $validated['address'],
             'password' => Hash::make($validated['password']),
         ]);

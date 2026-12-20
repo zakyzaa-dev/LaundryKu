@@ -12,6 +12,12 @@
     @endif
 
     <div class="container mt-4 mb-4">
+        {{-- GET ITU NOTIF --}}
+        @if (session('notif'))
+            <div class="alert alert-success">
+                <b>{{ session('notif') }}</b>
+            </div>
+        @endif
         <div class="row g-4">
 
             {{-- INPUT SECTION --}}

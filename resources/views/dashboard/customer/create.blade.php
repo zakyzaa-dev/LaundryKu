@@ -49,16 +49,25 @@
                     </div>
                     <div class="col-md-6 col-12">
                         <div class="mb-3">
-                            <label for="password" class="form-label">Password</label>
-                            <input type="password" name="password" id="password"
-                                class="form-control @error('password') is-invalid @enderror"
-                                placeholder="phamuymuy@6102004" minlength="1" maxlength="100" required
-                                value="{{ old('password') }}">
-                            @error('password')
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" name="email" id="email"
+                                class="form-control @error('email') is-invalid @enderror"
+                                placeholder="phamuymuy@newjeans.com" minlength="1" required
+                                value="{{ old('email') }}">
+                            @error('email')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                     </div>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" name="password" id="password"
+                        class="form-control @error('password') is-invalid @enderror" placeholder="phamuymuy@6102004"
+                        minlength="1" maxlength="100" required value="{{ old('password') }}">
+                    @error('password')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
                     <label for="address" class="form-label">Alamat</label>

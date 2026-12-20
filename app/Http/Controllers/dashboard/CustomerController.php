@@ -28,6 +28,7 @@ class CustomerController extends Controller
             'full_name' => ['string', 'required'],
             'address' => ['string', 'required'],
             'username' => ['string', 'required', 'unique:users,username'],
+            'email' => ['email', 'required', 'unique:users,email'],
             'phone' => ['numeric', 'required'],
             'password' => ['string', 'required']
         ]);
@@ -55,6 +56,7 @@ class CustomerController extends Controller
             'full_name' => ['string', 'required'],
             'address' => ['string', 'required'],
             'username' => ['string', 'required', 'unique:users,username,' . $customer->id],
+            'email' => ['string', 'required', 'unique:users,email,' . $customer->id],
             'phone' => ['numeric', 'required'],
             'password' => ['string', 'nullable', 'min:8']
         ]);

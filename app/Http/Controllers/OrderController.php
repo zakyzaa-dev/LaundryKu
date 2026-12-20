@@ -3,25 +3,46 @@
 namespace App\Http\Controllers;
 
 use App\Enum\OrderStatus;
+use App\Mail\LaundryDetailMail;
 use App\Models\Order;
 use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 
 class OrderController extends Controller
 {
-    public function hitungHarga(int $service_id, float $weight)
-    {
-        $service = Service::findOrFail($service_id);
-        return $service->price_per_kg * $weight;
-    }
 
     // Ubah parameter pertama dari Request menjadi array $validated
     public function order(array $validated, string $token)
     {
-        $price = $this->hitungHarga($validated['service'], $validated['weight']);
+        $user = Auth::user();
+        $service = Service::findOrFail($validated['service']);
+        $price = $service->price_per_kg * $validated['weight'];
+        $formatedPrice = number_format($price, 0, ',', '.');
+
+        try{
+            // Kirim email detail ke user
+            Mail::to($user->email)->queue(
+                new LaundryDetailMail(
+                    full_name: $user->full_name,
+                    token: $token,
+                    service: $service->service_name,
+                    weight: (string) $validated['weight'],
+                    note: $validated['note'] ?? null,
+                    price: $formatedPrice,
+                )
+            );
+        } catch(\Throwable $e){
+            Log::error('DEBUG EMAIL - Gagal terkirim', [
+                'error_class' => get_class($e),
+                'error_message' => $e->getMessage(),
+                'file' => $e->getFile() . ':' . $e->getLine(),
+            ]);
+        }
 
         return Order::create([
             'customer_id' => Auth::id(),
@@ -30,7 +51,7 @@ class OrderController extends Controller
             'weight' => $validated['weight'],
             'total_price' => $price,
             'status' => OrderStatus::Menunggu,
-            'note' => $validated['note']
+            'note' => $validated['note'] ?? null
         ]);
     }
 
@@ -102,7 +123,9 @@ class OrderController extends Controller
         // Kirim data session ke fungsi order
         $this->order($data, $token);
 
-        return back()->with('token', $token);
+        return back()
+            ->with('token', $token)
+            ->with('notif', 'Info detail cucian sudah dikirim ke email Anda. Silakan cek inbox atau folder spam.');
     }
 
     public function lacak(Request $request)

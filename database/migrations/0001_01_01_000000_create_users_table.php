@@ -16,6 +16,7 @@ return new class extends Migration
             $table->enum('role', ['admin', 'pelanggan', 'karyawan'])->default('pelanggan');
             $table->string('full_name');
             $table->string('address', 255);
+            $table->string('email');
             $table->string('username', 100);
             $table->string('password');
             $table->string('phone', 20);

@@ -45,6 +45,17 @@
                             @enderror
                         </div>
 
+                        {{-- EMAIL --}}
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control @error('email') is-invalid @enderror"
+                                id="email" name="email" value="{{ old('email') }}"
+                                placeholder="tungtungsahur@brainrot.com" required>
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
                         <!-- Alamat (address) -->
                         <div class="mb-3">
                             <label for="address" class="form-label">Alamat Lengkap</label>
