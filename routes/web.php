@@ -40,38 +40,40 @@ Route::controller(OrderController::class)->name('orders.')->group(function (){
     Route::get('/order/lacak-cucian', 'lacak')->name('lacak');
 });
 
-Route::controller(DashboardController::class)->middleware(['auth', 'admin'])->name('admin.')->group(function () {
-    Route::get('/admin/dashboard', 'index')->name('dashboard');
-});
+Route::prefix('/admin')->middleware(['auth', 'admin'])->group(function (){
+    Route::controller(DashboardController::class)->name('admin.')->group(function () {
+        Route::get('/dashboard', 'index')->name('dashboard');
+    });
 
-// ROUTE CUCIAN DASHBOARD
-Route::controller(PesananController::class)->middleware(['auth', 'admin'])->name('pesanan.')->group(function () {
-    Route::get('/admin/pesanan/masuk', 'baru')->name('baru');
-    Route::get('/admin/pesanan/selesai', 'selesai')->name('selesai');
-    Route::get('/admin/pesanan/menunggu', 'menunggu')->name('menunggu');
+    // ROUTE CUCIAN DASHBOARD
+    Route::controller(PesananController::class)->name('pesanan.')->group(function () {
+        Route::get('/pesanan/masuk', 'baru')->name('baru');
+        Route::get('/pesanan/selesai', 'selesai')->name('selesai');
+        Route::get('/pesanan/menunggu', 'menunggu')->name('menunggu');
 
-    // Membuat Orderan baru
-    Route::get('/admin/pesanan/buat-pesanan', 'create')->name('create');
-    Route::post('/admin/pesanan/buat-pesanan', 'store')->name('store');
-    // update status
-    Route::patch('admin/pesanan/{pesanan:id}/status', 'updateStatus')->name('updateStatus');
-    Route::patch('/admin/pesanan/{order}/update-berat', 'updateBerat')->name('updateBerat');
-});
+        // Membuat Orderan baru
+        Route::get('/pesanan/buat-pesanan', 'create')->name('create');
+        Route::post('/pesanan/buat-pesanan', 'store')->name('store');
+        // update status
+        Route::patch('/pesanan/{pesanan:id}/status', 'updateStatus')->name('updateStatus');
+        Route::patch('/pesanan/{order}/update-berat', 'updateBerat')->name('updateBerat');
+    });
 
-Route::controller(ServiceController::class)->middleware(['auth', 'admin'])->name('layanan.')->group(function () {
-    Route::get('/admin/layanan', 'index')->name('index');
-    Route::get('/admin/layanan/tambah-layanan', 'create')->name('create');
-    Route::post('/admin/layanan/tambah-layanan', 'store')->name('store');
-    Route::delete('/admin/layanan/{service}/hapus-layanan', 'destroy')->name('destroy');
-    Route::get('/admin/layanan/{service:slug}/edit', 'edit')->name('edit');
-    Route::put('/admin/layanan/{service:slug}', 'update')->name('update');
-});
+    Route::controller(ServiceController::class)->name('layanan.')->group(function () {
+        Route::get('/layanan', 'index')->name('index');
+        Route::get('/layanan/tambah-layanan', 'create')->name('create');
+        Route::post('/layanan/tambah-layanan', 'store')->name('store');
+        Route::delete('/layanan/{service}/hapus-layanan', 'destroy')->name('destroy');
+        Route::get('/layanan/{service:slug}/edit', 'edit')->name('edit');
+        Route::put('/layanan/{service:slug}', 'update')->name('update');
+    });
 
-Route::controller(CustomerController::class)->middleware(['auth', 'admin'])->name('customer.')->group(function () {
-    Route::get('/admin/customer', 'index')->name('index');
-    Route::post('/admin/customer', 'store')->name('store');
-    Route::get('/admin/customer/tambah-customer', 'create')->name('create');
-    Route::delete('/admin/customer/{customer:username}/hapus-customer', 'destroy')->name('destroy');
-    Route::get('/admin/customer/{customer:username}/edit', 'edit')->name('edit');
-    Route::put('/admin/customer/{customer:username}', 'update')->name('update');
+    Route::controller(CustomerController::class)->name('customer.')->group(function () {
+        Route::get('/customer', 'index')->name('index');
+        Route::post('/customer', 'store')->name('store');
+        Route::get('/customer/tambah-customer', 'create')->name('create');
+        Route::delete('/customer/{customer:username}/hapus-customer', 'destroy')->name('destroy');
+        Route::get('/customer/{customer:username}/edit', 'edit')->name('edit');
+        Route::put('/customer/{customer:username}', 'update')->name('update');
+    });
 });
